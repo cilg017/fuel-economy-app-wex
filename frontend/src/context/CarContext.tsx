@@ -25,13 +25,16 @@ export const CarProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const apiUrl = 'http://localhost:3001/api/vehicles';
+
   useEffect(() => {
-    fetch('http://localhost:3001/api/vehicles')
+    fetch(apiUrl)
       .then(res => res.json())
       .then((data: Car[]) => {
         setCars(data);
         setFilteredCars(data);
         // generate filters options per category
+        // TODO: update type to use Carfilters interface
         const allFilters: Record<string, string[]> = {
           cylinders: Array.from(new Set(data.map(car => car.cylinders))).sort(),
           mpg: Array.from(new Set(data.map(car => car.mpg))).sort(),

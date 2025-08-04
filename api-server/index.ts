@@ -5,7 +5,7 @@ import csv from 'csv-parser';
 import path from 'path';
 
 interface VehicleData {
-  [key: string]: string; // each row is a key-value pair of CSV headers and values
+  [key: string]: string;
 }
 
 const app = express();
@@ -13,12 +13,12 @@ const PORT = process.env.PORT || 3001;
 
 app.use(cors());
 
-// Adjust path based on current working directory
 const csvFilePath = path.join(__dirname, 'data', 'auto-mpg.csv');
 
 app.get('/api/vehicles', (_req: Request, res: Response) => {
   const results: VehicleData[] = [];
 
+  // TODO: would be nice to not fetch and parse csv over and over, just once and cache it. Fetch at build time?
   fs.createReadStream(csvFilePath)
     .pipe(csv())
     .on('data', (data: VehicleData) => results.push(data))
